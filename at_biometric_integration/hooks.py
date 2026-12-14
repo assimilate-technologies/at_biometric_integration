@@ -7,46 +7,12 @@ app_license = "mit"
 
 
 
-# Apps
-# -----------------------
 
-# required_apps = []
+    
 
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "at_biometric_integration",
-# 		"logo": "/assets/at_biometric_integration/logo.png",
-# 		"title": "At Biometric Integration",
-# 		"route": "/at_biometric_integration",
-# 		"has_permission": "at_biometric_integration.api.permission.has_app_permission"
-# 	}
-# ]
 
-# Includes in <head>
-# ------------------
 
-# include js, css files in header of desk.html
-# app_include_css = "/assets/at_biometric_integration/css/at_biometric_integration.css"
-# app_include_js = [
-#     "/assets/at_biometric_integration/js/employee_checkin.js"
-# ]
 
-# include js, css files in header of web template
-# web_include_css = "/assets/at_biometric_integration/css/at_biometric_integration.css"
-# web_include_js = "/assets/at_biometric_integration/js/at_biometric_integration.js"
-
-# include custom scss in every website theme (without file extension ".scss")
-# website_theme_scss = "at_biometric_integration/public/scss/website"
-
-# include js, css files in header of web form
-# webform_include_js = {"doctype": "public/js/doctype.js"}
-# webform_include_css = {"doctype": "public/css/doctype.css"}
-
-# include js in page
-# page_js = {"page" : "public/js/file.js"}
-
-# include js in doctype views
 doctype_js = {
     "Attendance": "public/js/attendance.js",
     "Employee Checkin": "public/js/employee_checkin_form.js",
@@ -302,6 +268,14 @@ scheduler_events = {
         # At midnight every day: create Absent records for all Active employees
         "0 0 * * *": [
             "at_biometric_integration.utils.attendance_processing.generate_daily_absent"
+        ],
+        # 10:45 AM: email employees who have not checked in today
+        "45 10 * * *": [
+            "at_biometric_integration.utils.checkin_notifications.send_missed_checkin_notifications"
+        ],
+        # 11:00 PM: email employees who checked in but never checked out
+        "0 23 * * *": [
+            "at_biometric_integration.utils.checkin_notifications.send_missed_checkout_notifications"
         ]
     },
     "hourly": [
@@ -350,6 +324,7 @@ after_migrate = ["at_biometric_integration.patches.workflow_state_action.execute
                  "at_biometric_integration.patches.add_fields_on_attendancesettings.execute",
                  "at_biometric_integration.patches.add_from_date_on_attendance_regularization.execute",
                  "at_biometric_integration.patches.sync_existing_wfh_and_half_day_attendance.execute",
-                 "at_biometric_integration.patches.add_absent_half_day_status_option.execute"
+                 "at_biometric_integration.patches.add_absent_half_day_status_option.execute",
+                 "at_biometric_integration.patches.add_exclude_from_checkin_notification_field.execute"
                 ]
 

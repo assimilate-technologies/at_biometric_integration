@@ -22,6 +22,7 @@
   "notification_settings_section",
   "enable_notifications",
   "notification_message_template",
+  "enable_checkin_email_alerts",
   "auto_submit_after_shift_hours"
  ],
  "fields": [
@@ -82,6 +83,12 @@
    "fieldname": "notification_message_template",
    "fieldtype": "Small Text",
    "label": "Notification Message Template"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_checkin_email_alerts",
+   "fieldtype": "Check",
+   "label": "Enable Checkin/Checkout Email Alerts"
   },
   {
    "fieldname": "notification_settings_section",
